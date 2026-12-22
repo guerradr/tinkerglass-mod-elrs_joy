@@ -1,4 +1,4 @@
-﻿# ELRS Joy â€” ExpressLRS Wi-Fi joystick on the DJI Goggles 3
+﻿# ELRS Joy ExpressLRS Wi-Fi joystick on the DJI Goggles 3
 
 > Published as <https://github.com/guerradr/tinkerglass-mod-elrs_joy> (tag `v0.1.0`).
 > This folder is self-contained for the mod (manifest, sources, core copy and mod tests).
