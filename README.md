@@ -1,6 +1,6 @@
-﻿# ELRS Joy ExpressLRS Wi-Fi joystick on the DJI Goggles 3
+# ELRS Joy — ExpressLRS Wi-Fi joystick on the DJI Goggles 3
 
-> Published as <https://github.com/guerradr/tinkerglass-mod-elrs_joy> (tag `v0.1.0`).
+> Published as <https://github.com/guerradr/tinkerglass-mod-elrs_joy> (current tag `v0.1.1`, built by GitHub Actions).
 > This folder is self-contained for the mod (manifest, sources, core copy and mod tests).
 > The host probe, reference protocol engine tests and integration harness live in the
 > development monorepo; `HANDOFF.md` documents the frozen RC stream ABI.
@@ -10,7 +10,7 @@ for an ExpressLRS TX module's **Wi-Fi joystick** stream and turns it into normal
 No preload, no `/system` or `/vendor` writes, RAM-try safe.
 
 > Status: alpha. Host tests and protocol work are verified against the reference fake module;
-> on-goggles testing (firmware `01.00.1600`, ELRS â‰¥ 3.4) is the next hardware gate.
+> on-goggles testing (firmware `01.00.1600`, ELRS ≥ 3.4) is the next hardware gate.
 
 ## What it does
 
@@ -25,9 +25,9 @@ No preload, no `/system` or `/vendor` writes, RAM-try safe.
   records for real-time consumers such as the future StickTime port. One client at a time.
 - **ELRS Sticks** (menu app `ui_view`): full-screen monitor of link state and the Roll, Pitch,
   Throttle and Yaw bars, fed only from the stream socket.
-- **Log**: `run/guerradr_elrs_joy/elrs_joy.log` (listed under Home â†’ Logs â†’ ELRS Joy).
+- **Log**: `run/guerradr_elrs_joy/elrs_joy.log` (listed under Home → Logs → ELRS Joy).
 
-## Settings (`More â†’ tinkerglass â†’ Mods â†’ ELRS Joy` / `tg config guerradr_elrs_joy`)
+## Settings (`More → tinkerglass → Mods → ELRS Joy` / `tg config guerradr_elrs_joy`)
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -41,14 +41,14 @@ The daemon reads these once at start; **switch ELRS Joy off and on** after chang
 
 | Field | Meaning |
 |---|---|
-| `ch[16]` | CH1 roll, CH2 pitch, CH3 throttle (0..1), CH4 yaw, CH5..CH16 switches; others âˆ’1..+1 |
+| `ch[16]` | CH1 roll, CH2 pitch, CH3 throttle (0..1), CH4 yaw, CH5..CH16 switches; others −1..+1 |
 | `stamp_us` | Monotonic receive timestamp of the frame |
 | `seq` | Publication sequence: one per applied frame, plus one per failsafe entry/recovery |
 | `link_ok` | `false` when no valid frame arrived for more than 150 ms (`ELRS_JOY_FAILSAFE_US`) |
 
 Normalization: CH1/2/4 and CH5..16 use the reference `wifi_raw_to_stick(raw) / 1024.0` mapping;
 CH3 throttle is `raw / 32767.0`. On failsafe the published snapshot has all channels zeroed (so
-throttle is exactly 0), `link_ok = false`. A raw wire frame is `u8 type, u8 count, count Ã— u16le`
+throttle is exactly 0), `link_ok = false`. A raw wire frame is `u8 type, u8 count, count × u16le`
 (count 4..16); placeholder `0xF26A` frames are dropped.
 
 ## Stream wire format (84 bytes, little-endian)

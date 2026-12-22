@@ -1,10 +1,10 @@
 # ELRS Joy — Handoff
 
 Mod id: `guerradr_elrs_joy` (renamed from `elrs_joy` for publication)
-Version: `0.1.0` — tag `v0.1.0`
+Version: `0.1.1` - tag `v0.1.1` (RC stream ABI v1 unchanged since 0.1.0)
 Published repository (contents of `mod/`): <https://github.com/guerradr/tinkerglass-mod-elrs_joy>
 Release asset: `tinkerglass-mod.zip`
-SHA-256: `EA4CB32772D47FBEEF461FCE4540E2AF6F36E781E7E5B4228C7E56B6D7D12A2A`
+SHA-256 (v0.1.0 manual asset): `EA4CB32772D47FBEEF461FCE4540E2AF6F36E781E7E5B4228C7E56B6D7D12A2A`; v0.1.1 is built by GitHub Actions, digest on the release page
 Target: DJI Goggles 3 (`zv902`), firmware `>=1.0.1600`, Tinkerglass SDK `1.6.0`
 License: AGPL-3.0-or-later; vendored protocol core (`mod/core/vendor/elrs_ref/`) MIT
 
@@ -222,10 +222,8 @@ help says so). Invalid values fall back to defaults and log a `config:` line.
 6. **Real radio contention** between the goggles hotspot (2.4 GHz ch 6) and the ELRS RC link was
    not instrumented; P99 ~6–10 ms in the quiet bench test. For field use, try channels 1/6/11
    away from the RC link; this is the first thing to inspect if jitter rises.
-7. **Publishing trust:** the `v0.1.0` GitHub release was uploaded manually; it is not
-   “Built by tinkerglass” or maintainer-attested, so default marketplace installs need
-   `--allow-untrusted`/Developer mode until a CI-built attested release exists.
-8. The published repository is a mirror of `mod/` at tag `v0.1.0`; edit `mod/` here, bump the
+7. **Publishing trust:** `v0.1.0` was uploaded manually; `v0.1.1` is built and attested by GitHub Actions in the mod repository (shared `mod-release.yml`) and announced to the proxy. Until a maintainer attests it in tinkerglass-org/tinkerglass-mods, default marketplace installs need Developer mode / `--allow-untrusted`.
+8. The published repository is a mirror of `mod/` at tag `v0.1.1`; edit `mod/` here, bump the
    version, rebuild/pack, then update that repository's files and tag. Do not edit the GitHub
    copy independently.
 
