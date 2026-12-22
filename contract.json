@@ -1,0 +1,13 @@
+{
+  "$comment": "The ELRS Joy mod's own values (src/elrs_joyd.c, src/ui_view.c). Platform values come from the generated device/sdk/tg_contract.h.",
+  "elrs_joy": {
+    "state_file": "daemon.pid",
+    "status_file": "status",
+    "log_file": "elrs_joy.log",
+    "stream_id": "guerradr_elrs_joy",
+    "status_period_ms": 1000,
+    "stop_wait_ms": 4000,
+    "stream_poll_ms": 4,
+    "status_max": 768
+  }
+}

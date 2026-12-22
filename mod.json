@@ -1,0 +1,58 @@
+{
+  "schema": 3,
+  "id": "guerradr_elrs_joy",
+  "name": "ELRS Joy",
+  "version": "0.1.0",
+  "sdk": "^1.6.0",
+  "platforms": { "zv902": ">=1.0.1600" },
+  "requires": { "core.menu": "^1.0.0" },
+  "summary": "ExpressLRS Wi-Fi joystick input on the Goggles 3.",
+  "description": "Listens for an ExpressLRS TX module's Wi-Fi joystick stream (UDP 11000, activated by POST /udpcontrol), publishes a normalized 16-channel snapshot and serves it as an 84-byte-record stream in run/guerradr_elrs_joy/stream.sock for later simulator use. The switch on the ELRS Joy page starts and stops a daemon; stopping it releases the module with joystick_end. The ELRS Sticks row opens a full-screen monitor of link state and the Roll/Pitch/Throttle/Yaw bars. Status appears on Home. No preload, no /system changes; the module is never left streaming on a clean stop.",
+  "authors": [{ "name": "adigu" }],
+  "license": "AGPL-3.0-or-later",
+  "default": false,
+  "maturity": "alpha",
+  "capabilities": ["local UDP 11000 listener", "HTTP POST /udpcontrol to the ELRS module", "a daemon process while switched on", "full-screen stick monitor", "a status file on Home", "a local stream socket"],
+  "build": {
+    "bins": {
+      "elrs_joyd": {
+        "src": ["src/elrs_joyd.c", "src/joy_config.c", "src/joy_status.c",
+                "core/elrs_joy.c", "core/vendor/elrs_ref/wifi_proto.c", "core/vendor/elrs_ref/wifi_net.c"],
+        "include": ["core", "core/vendor/elrs_ref", "src"],
+        "libs": ["m"]
+      },
+      "ui_view": {
+        "src": ["src/ui_view.c"],
+        "include": ["core", "src"],
+        "use": ["ui"]
+      }
+    }
+  },
+  "config": {
+    "target_ip": {
+      "type": "string", "label": "Module IP (optional)", "default": "",
+      "help": "IPv4 address of the ELRS module (for example 192.168.4.2). Leave empty to find it by its broadcast beacon. Takes effect when the ELRS Joy switch is turned off and on again."
+    },
+    "rate_hz": {
+      "type": "int", "label": "Update rate (Hz)", "default": 250, "min": 10, "max": 1000, "step": 1,
+      "help": "Requested joystick rate (10 to 1000 Hz; 250 is the ELRS default). Takes effect when the ELRS Joy switch is turned off and on again."
+    },
+    "channels": {
+      "type": "int", "label": "Channels", "default": 16, "min": 4, "max": 16, "step": 1,
+      "help": "Requested channel count (4 to 16; CH1 roll, CH2 pitch, CH3 throttle, CH4 yaw, CH5-CH16 switches). Takes effect when the ELRS Joy switch is turned off and on again."
+    }
+  },
+  "menu": [
+    { "label": "ELRS Joy", "subtitle": "Wi-Fi joystick from an ExpressLRS TX module",
+      "run": "elrs_joyd", "args": ["toggle"], "priority": 300, "kind": "toggle",
+      "state": "guerradr_elrs_joy/daemon.pid", "page_label": "ELRS Joy" },
+    { "label": "ELRS Sticks", "subtitle": "Full-screen stick and link monitor",
+      "run": "ui_view", "priority": 310, "kind": "app", "page_label": "Open" }
+  ],
+  "home": {
+    "order": 40, "glyph": "signal", "idle": "Off", "hint": "Switch it on in Mods > ELRS Joy",
+    "card": true, "footer": "ELRS Joy",
+    "logs": [{ "label": "ELRS Joy", "file": "elrs_joy.log" }]
+  },
+  "page": { "status": true }
+}
