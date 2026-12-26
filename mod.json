@@ -2,7 +2,7 @@
   "schema": 3,
   "id": "guerradr_elrs_joy",
   "name": "ELRS Joy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "sdk": "^1.6.0",
   "platforms": { "zv902": ">=1.0.1600" },
   "requires": { "core.menu": "^1.0.0" },
@@ -12,7 +12,7 @@
   "license": "AGPL-3.0-or-later",
   "links": { "source": "https://github.com/guerradr/tinkerglass-mod-elrs_joy", "issues": "https://github.com/guerradr/tinkerglass-mod-elrs_joy/issues" },
   "default": false,
-  "maturity": "alpha",
+  "maturity": "beta",
   "capabilities": ["local UDP 11000 listener", "HTTP POST /udpcontrol to the ELRS module", "a daemon process while switched on", "full-screen stick monitor", "a status file on Home", "a local stream socket"],
   "build": {
     "bins": {

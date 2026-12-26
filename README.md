@@ -1,6 +1,6 @@
 # ELRS Joy — ExpressLRS Wi-Fi joystick on the DJI Goggles 3
 
-> Published as <https://github.com/guerradr/tinkerglass-mod-elrs_joy> (current tag `v0.1.1`, built by GitHub Actions).
+> Published as <https://github.com/guerradr/tinkerglass-mod-elrs_joy> (current tag `v0.1.2`, built by GitHub Actions).
 > This folder is self-contained for the mod (manifest, sources, core copy and mod tests).
 > The host probe, reference protocol engine tests and integration harness live in the
 > development monorepo; `HANDOFF.md` documents the frozen RC stream ABI.
@@ -9,8 +9,8 @@ A Tinkerglass mod (schema 3, Goggles 3 `zv902`, firmware `01.00.1600` or later 1
 for an ExpressLRS TX module's **Wi-Fi joystick** stream and turns it into normalized RC sticks.
 No preload, no `/system` or `/vendor` writes, RAM-try safe.
 
-> Status: alpha. Host tests and protocol work are verified against the reference fake module;
-> on-goggles testing (firmware `01.00.1600`, ELRS ≥ 3.4) is the next hardware gate.
+> Status: beta. Host tests pass; on-goggles use (firmware `01.00.1600`, ELRS ≥ 3.4) is verified
+> for ACTIVE 250 Hz streaming, failsafe recovery, clean teardown, and StickTime input.
 
 ## What it does
 
