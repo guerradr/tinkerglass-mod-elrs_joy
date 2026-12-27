@@ -222,8 +222,8 @@ help says so). Invalid values fall back to defaults and log a `config:` line.
 6. **Real radio contention** between the goggles hotspot (2.4 GHz ch 6) and the ELRS RC link was
    not instrumented; P99 ~6–10 ms in the quiet bench test. For field use, try channels 1/6/11
    away from the RC link; this is the first thing to inspect if jitter rises.
-7. **Publishing trust:** `v0.1.0` was uploaded manually; `v0.1.1` and `v0.1.2` are built and attested by GitHub Actions in the mod repository (shared `mod-release.yml`) and announced to the proxy. `v0.1.1` was attested by a maintainer (trusted); `v0.1.2` needs a fresh maintainer attestation before default marketplace installs trust it.
-8. The published repository is a mirror of `mod/` at tag `v0.1.2`; edit `mod/` here, bump the
+7. **Publishing trust:** `v0.1.0` was uploaded manually; `v0.1.1` and `v0.1.2` are built and attested by GitHub Actions in the mod repository (shared `mod-release.yml`) and announced to the proxy. Both were attested by a maintainer after review (`v0.1.2` in review issue #48, archive SHA-256 `9dca19bcc7c5c9c5c62136e295a5d228d819afe817e00c8538c04d5fe812231f`); `v0.1.2` Beta is trusted by maintainers and appears in the default marketplace listing without Developer mode.
+8. The published repository is a mirror of `mod/` (tag `v0.1.2` plus follow-up docs commits); edit `mod/` here, bump the
    version, rebuild/pack, then update that repository's files and tag. Do not edit the GitHub
    copy independently.
 
